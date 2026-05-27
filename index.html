@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Catálogo digital do Foodtruck Burgers. Confira hambúrgueres, acompanhamentos, bebidas e sobremesas.">
+  <title>Catálogo Digital - Foodtruck Burgers</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+  <header>
+    <h1>Foodtruck Burgers</h1>
+    <p>Catálogo Digital</p>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="#inicio">Início</a></li>
+      <li><a href="#vitrine">Vitrine</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="inicio">
+      <h2>Bem-vindo ao Foodtruck Burgers</h2>
+      <p>Confira nossos hambúrgueres artesanais, acompanhamentos suculentos, bebidas especiais e sobremesas deliciosas.
+      </p>
+    </section>
+
+    <aside class="combos">
+      <h3>🔥 Combos Promocionais</h3>
+
+      <div class="combo-card">
+        <h4>Combo Clássico</h4>
+
+        <p>Hambúrguer + Batata + Refrigerante</p>
+
+        <span>R$ 35,00</span>
+      </div>
+
+      <div class="combo-card">
+        <h4>Combo Natural</h4>
+
+        <p>Hambúrguer + Batata + Suco Natural
+        </p>
+
+        <span>R$ 36,00</span>
+      </div>
+    </aside>
+
+    <section id="vitrine">
+      <h2>Vitrine de Produtos</h2>
+      <div class="filtros">
+        <button onclick="filtrarProdutos('todos')">Todos</button>
+        <button onclick="filtrarProdutos('hamburguer')">Lanches</button>
+        <button onclick="filtrarProdutos('acompanhamento')">Acompanhamentos</button>
+        <button onclick="filtrarProdutos('bebida')">Bebidas</button>
+      </div>
+
+      <div class="produtos">
+        <article class="card hamburguer">
+          <figure>
+            <img src="img/classico.jpg" alt="Hambúrguer Clássico da Casa">
+            <figcaption>Clássico da Casa</figcaption>
+          </figure>
+          <p>Pão brioche, carne bovina, queijo cheddar, alface, tomate e molho especial.</p>
+          <p class="preco">R$25,00</p>
+          <button onclick="adicionarPedido('Clássico da Casa', 25)">Adicionar ao Pedido</button>
+        </article>
+
+        <article class="card hamburguer">
+          <figure>
+            <img src="img/barbecue.jpg" alt="Hambúrguer Barbecue Bacon">
+            <figcaption>Barbecue Bacon</figcaption>
+          </figure>
+          <p>Carne bovina, queijo prato, cebola caramelizada, bacon crocante e molho barbecue.</p>
+          <p class="preco">R$28,00</p>
+          <button onclick="adicionarPedido('Barbecue Bacon', 28)">Adicionar ao Pedido</button>
+        </article>
+
+        <article class="card hamburguer">
+          <figure>
+            <!-- Aqui aplicamos o CSS específico -->
+            <img src="img/veggie.jpg" alt="Hambúrguer Veggie Grill">
+            <figcaption>Veggie Grill</figcaption>
+          </figure>
+          <p>Hambúrguer de grão-de-bico e legumes grelhados, queijo vegano e rúcula.</p>
+          <p class="preco">R$26,00</p>
+          <button onclick="adicionarPedido('Veggie Grill', 26)">Adicionar ao Pedido</button>
+        </article>
+
+        <article class="card acompanhamento">
+          <figure>
+            <img src="img/batata.jpg" alt="Batata Frita Crocante">
+            <figcaption>Batata Frita</figcaption>
+          </figure>
+          <p>Batata frita crocante, temperada com sal especial.</p>
+          <p class="preco">R$12,00</p>
+          <button onclick="adicionarPedido('Batata Frita', 12)">Adicionar ao Pedido</button>
+        </article>
+
+        <article class="card bebida">
+          <figure>
+            <img src="img/refrigerante.jpg" alt="Refrigerante Gelado">
+            <figcaption>Refrigerante</figcaption>
+          </figure>
+          <p>Refrigerante gelado em lata ou garrafa.</p>
+          <p class="preco">R$6,00</p>
+          <button onclick="adicionarPedido('Refrigerante Gelado', 6)">Adicionar ao Pedido</button>
+        </article>
+
+        <article class="card bebida">
+          <figure>
+            <img src="img/suco.jpg" alt="Suco Natural">
+            <figcaption>Suco Natural</figcaption>
+          </figure>
+          <p>Suco natural de frutas frescas.</p>
+          <p class="preco">R$8,00</p>
+          <button onclick="adicionarPedido('Suco Natural', 8)">Adicionar ao Pedido</button>
+        </article>
+      </div>
+    </section>
+    </section>
+
+    <section id="pedido">
+      <h2>Monte seu Pedido</h2>
+
+      <ul id="listaPedido"></ul>
+
+      <p id="totalPedido"><strong>Total:</strong> R$0,00</p>
+
+      <p id="mensagemCombo"></p>
+    </section>
+
+    <section id="contato" class="contato-section">
+      <h2>🛒 Finalize seu Pedido</h2>
+
+      <form class="form-pedido">
+        <div class="campo">
+          <label for="nome">Nome</label>
+
+          <input id="nome" name="nome" type="text" placeholder="Digite seu nome" required>
+        </div>
+
+        <div class="campo">
+          <label for="email">E-mail</label>
+
+          <input id="email" name="email" type="email" placeholder="Digite seu e-mail" required>
+        </div>
+
+        <div class="campo">
+          <label for="telefone">Telefone</label>
+
+          <input id="telefone" name="telefone" type="tel" placeholder="(11) 99999-9999">
+        </div>
+
+        <div class="botoes-form">
+          <button type="button" id="finalizarPedido">Finalizar Pedido</button>
+
+          <button type="submit">Enviar</button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Endereço: Bloco A Lotes 3/4, 70092-900, Brasília - DF, Brasil, ponto de referência: ao lado da Sede da Caixa
+      Econômica Federal</p>
+    <p>Contato: contato@foodtruckburgers.com</p>
+    <p>&copy; 2026 Foodtruck Burgers</p>
+  </footer>
+  </div>
+</body>
+
+<script src="index.js"></script>
+
+</html>
